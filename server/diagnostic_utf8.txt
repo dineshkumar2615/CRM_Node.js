@@ -1,0 +1,22 @@
+﻿[dotenv@17.3.1] injecting env (3) from .env -- tip: ≡ƒ¢í∩╕Å auth for agents: https://vestauth.com
+Connected to MongoDB
+Total Users: 46
+Institutes: [ 'KSRCE', 'KSRCT' ]
+Sample User: {
+  id: new ObjectId('69948fb20cee26ec6891b3b3'),
+  institute: 'KSRCT',
+  role: 'Principal'
+}
+Recent Announcements: [
+  {
+    title: 'Maintenance',
+    targetRoles: [ 'All' ],
+    createdAt: 2026-02-18T02:28:41.084Z
+  },
+  {
+    title: 'Maintenance',
+    targetRoles: [ 'All' ],
+    createdAt: 2026-02-18T02:15:05.508Z
+  }
+]
+Recent Notifications: []

@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  @apply bg-slate-900 text-slate-100;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded-full border-2 border-slate-900 hover:bg-slate-600;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-700/50 hover:bg-slate-600/80;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  @apply bg-white/10 backdrop-blur-lg border border-white/10 shadow-xl;
+}
+
+.input-field {
+  @apply bg-slate-800 border-slate-700 text-white placeholder-slate-400 focus:ring-blue-500 focus:border-blue-500;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-medium py-2 px-4 rounded-lg shadow-lg transition-transform transform hover:scale-[1.02];
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Big Calendar Dark Theme */
+.custom-calendar {
+  @apply text-slate-300;
+  border: none !important;
+}
+
+.rbc-calendar {
+  background: transparent !important;
+}
+
+.rbc-header {
+  @apply border-slate-700/50 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 !important;
+}
+
+.rbc-month-view,
+.rbc-time-view,
+.rbc-month-row {
+  @apply border-slate-700/30 !important;
+}
+
+.rbc-day-bg {
+  @apply border-slate-700/30 !important;
+}
+
+.rbc-off-range-bg {
+  @apply bg-slate-800/20 !important;
+}
+
+.rbc-today {
+  @apply bg-blue-500/10 !important;
+}
+
+.rbc-now {
+  @apply text-blue-400 !important;
+}
+
+.rbc-event {
+  @apply shadow-lg border-none !important;
+}
+
+.rbc-event-content {
+  @apply text-[9px] font-bold leading-tight !important;
+}
+
+.rbc-show-more {
+  @apply text-blue-400 text-[10px] font-bold bg-transparent hover:text-blue-300 !important;
+}
+
+.rbc-toolbar button {
+  @apply bg-slate-800 border-slate-700 text-slate-300 rounded-lg hover:bg-slate-700 hover:text-white px-4 py-2 text-xs font-medium transition-all !important;
+}
+
+.rbc-toolbar button.rbc-active {
+  @apply bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-500/20 !important;
+}
+
+.rbc-toolbar-label {
+  @apply text-sm font-bold text-white tracking-tight !important;
+}
+
+.rbc-time-header {
+  @apply border-slate-700/30 !important;
+}
+
+.rbc-timeslot-group {
+  @apply border-slate-700/20 !important;
+}
