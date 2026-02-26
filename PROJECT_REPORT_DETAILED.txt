@@ -1,0 +1,96 @@
+CAMPUS RESOURCE MANAGEMENT SYSTEM (CAMPUS RMS) - PROJECT REPORT
+--------------------------------------------------------------
+
+1. PROJECT OVERVIEW
+The Campus Resource Management System is a robust web application designed for educational institutes to manage physical resources like seminar halls, classrooms, and laboratories. It automates the entire lifecycle of a resource request, from initial booking to final administrative approval, ensuring zero conflicts and efficient utilization of campus facilities.
+
+2. KEY MODULES & FEATURES
+
+[A] Smart Booking Engine
+- Real-time Conflict Check: The system automatically blocks overlapping time slots. It allows for a 15-minute "transition buffer" between consecutive bookings.
+- Capacity Validation: Users enter expected attendees, and the system filters out venues that cannot accommodate the crowd.
+- Personalized Favorites: Users can mark frequently used venues as favorites for one-click access.
+
+[B] Multi-Level Approval Workflow
+- Intelligent Hierarchy: The backend automatically determines the approval path based on user role (Student -> Faculty Coordinator -> HOD -> Admin).
+- Role-Specific Dashboard: High-level roles like Principal and Admin have a comprehensive overview, while Students see their personal request history.
+- Approval Nudges: Admins can trigger real-time notifications to pending approvers to accelerate the process.
+
+[C] System Announcements & Alerts
+- Global Broadcasts: Admins can post institutional news targeting specific groups (e.g., only Students or only MECH Department).
+- Smart Banner: Critical announcements appear at the top of the dashboard.
+- Integrated Notification Center: Real-time alerts (via Socket.io) appear in a dedicated panel with visual icons for different event types.
+
+[D] Institutional Data Isolation
+- Multi-Institute Support: Data is strictly isolated between KSRCT and KSRCE. Users of one institute cannot see or book resources of another.
+
+3. OVERALL TECHNICAL STACK
+
+- Frontend Architecture:
+  * Framework: React.js (Vite)
+  * Styling: Tailwind CSS (Modern Glassmorphism UI)
+  * Icons: Lucide React
+  * State Management: React Context API (Auth, Notification)
+  * Data Fetching: Axios
+
+- Backend Architecture:
+  * Runtime: Node.js (v23+)
+  * Web Framework: Express.js (RESTful API)
+  * Real-time: Socket.io (Bi-directional communication)
+  * Security: JWT (JsonWebToken) & BcryptJS (Hashing)
+
+- Database & Storage:
+  * Database: MongoDB (NoSQL)
+  * Driver: Mongoose ODM (Object Data Modeling)
+
+4. CORE API ENDPOINTS & FUNCTION-LEVEL TECH STACK
+
+- Authentication: POST /api/auth/login.
+  Function: authController.login
+  Tech Used: JWT (Token generation), BcryptJS (Password comparison), Mongoose (User lookup).
+
+- Bookings: 
+  * POST /api/bookings: Function: bookingController.createBooking
+    Tech Used: Mongoose (Overlap logic/Conflict checks), Node.js (Date/Time arithmetic).
+  * GET /api/bookings: Function: bookingController.getBookings
+    Tech Used: Mongoose (Population/Aggregation), Socket.io (Manual trigger fallback).
+  * PUT /api/bookings/:id: Function: bookingController.updateBookingStatus
+    Tech Used: Socket.io (Instant status broadcast), Mongoose (Record update).
+  * PUT /api/bookings/:id/nudge: Function: bookingController.nudgeBooking
+    Tech Used: Socket.io (Push notification), Mongoose (Nudge flag update).
+
+- Announcements: 
+  * POST /api/announcements: Function: announcementController.createAnnouncement
+    Tech Used: Socket.io (Broadcast logic), Mongoose (Bulk notification creation).
+  * GET /api/announcements/active: Function: announcementController.getActiveAnnouncements
+    Tech Used: Mongoose (Filtering/Sorting by createdAt).
+
+- Notifications: 
+  * GET /api/notifications: Function: router.get (Notifications)
+    Tech Used: Mongoose (Limit/Skip pagination logic).
+  * PUT /api/notifications/read-all: Function: router.put
+    Tech Used: Mongoose (UpdateMany operator).
+
+- Resources: 
+  * GET /api/resources: Function: resourceController.getAllResources
+    Tech Used: Mongoose (Filtering by capacity and availability).
+  * GET /api/resources/:id: Function: resourceController.getResourceById
+    Tech Used: Mongoose (Single document fetch).
+
+5. CURRENT IMPLEMENTATION STATUS
+
+- Milestone 1: Core Framework, Authentication, and Database setup [COMPLETED]
+- Milestone 2: Approval Workflows and Backend Priority Logic [COMPLETED]
+- Milestone 3: UI/UX Overhaul with Dark Theme and Responsive Design [COMPLETED]
+- Milestone 4: Announcement System and Notification Center Integration [COMPLETED]
+- Milestone 5: GitHub Repository Population and Version Control [COMPLETED]
+
+6. RECENT UPDATES (PHASE 4)
+- Fixed Notification Panel visibility by adjusting background opacity to 95%.
+- Integrated Announcement notifications with Megaphone icons in the alert panel.
+- Added success feedback messages for administrative actions.
+- Initialized official GitHub repository and pushed the latest codebase.
+
+GITHUB REPOSITORY: https://github.com/dineshkumar2615/Team_5_Campus_Management-Java.git
+--------------------------------------------------------------
+REPORT GENERATED ON: 2026-02-18
